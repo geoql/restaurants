@@ -77,11 +77,9 @@
   // import { VLayerMaplibreGeojson } from '~/lib/v-mapbox';
   import UserLocation from '@/components/tracker/UserLocation.vue';
   import CommonMap from '@/components/map/CommonMap.vue';
-  // @ts-ignore
   import circle from '@turf/circle';
-  // @ts-ignore
   import area from '@turf/area';
-  import { Feature } from 'geojson';
+  import type { Feature } from 'geojson';
 
   const mapStore = useMap();
   const restaurantStore = useRestaurant();
@@ -117,9 +115,6 @@
           new Marker().setLngLat([coords.lat, coords.long]).addTo(map);
         }
       });
-  };
-  const search = () => {
-    console.log('search nearby');
   };
   // const drawAreaOfInterest = () => {
   //   console.log('map: ', map);

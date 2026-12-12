@@ -1,4 +1,4 @@
 module.exports = {
-  '*.{js,vue}': 'npm run lint:js',
-  '*.{css,vue}': 'npm run lint:css',
+  '*.{js,vue}': 'pnpm run lint:js',
+  '*.{css,vue}': 'pnpm run lint:css',
 };

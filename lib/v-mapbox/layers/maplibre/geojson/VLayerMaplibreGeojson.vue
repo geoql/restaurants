@@ -30,8 +30,7 @@
 
   const updateSource = (): void => {
     const source = map.value.getSource(props.sourceId) as
-      | GeoJSONSource
-      | undefined;
+      GeoJSONSource | undefined;
     if (source && 'setData' in source) {
       source.setData(props.source.data);
     }
