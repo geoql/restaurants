@@ -1,0 +1,8 @@
+# Single-package repo: the workspace file carries pnpm settings only.
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  vue-demi: true
+minimumReleaseAgeExclude:
+  - eslint-scope@9.1.3
+  - eslint@10.17.0

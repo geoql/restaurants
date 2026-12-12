@@ -15,7 +15,7 @@
       const canvas = document.createElement('canvas');
       canvas.width = this.width;
       canvas.height = this.height;
-      // @ts-ignore
+      // @ts-expect-error - getContext returns a nullable context
       this.context = canvas.getContext('2d');
     },
     // called once before every frame where the icon will be used
@@ -25,7 +25,7 @@
 
       const radius = (size / 2) * 0.3;
       const outerRadius = (size / 2) * 0.7 * t + radius;
-      // @ts-ignore
+      // @ts-expect-error - context is set in onAdd before render
       const context = this.context;
 
       // draw outer circle
@@ -59,14 +59,14 @@
 
 <template>
   <v-layer-maplibre-geojson
-    :sourceId="`geolocated-user-circle`"
-    :layerId="`geolocated-user-circle`"
+    :source-id="`geolocated-user-circle`"
+    :layer-id="`geolocated-user-circle`"
     :source="store.layers[0].data.source"
     :layer="store.layers[0].data.layer"
   />
   <v-layer-maplibre-geojson
-    :sourceId="`geolocated-user-buffer`"
-    :layerId="`geolocated-user-buffer`"
+    :source-id="`geolocated-user-buffer`"
+    :layer-id="`geolocated-user-buffer`"
     :source="store.layers[1].data.source"
     :layer="store.layers[1].data.layer"
   />

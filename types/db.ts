@@ -1,5 +1,5 @@
 import type { DBSchema } from 'idb';
-import { Basemaps } from './map';
+import type { Basemaps } from './map';
 
 export interface MyDB extends DBSchema {
   basemaps: {

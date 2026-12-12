@@ -202,7 +202,7 @@ export const useMap = defineStore({
       const basemaps = await db.getAll('basemaps');
       const runtimeConfig = useRuntimeConfig();
       if (basemaps.length) {
-        // @ts-ignore
+        // @ts-expect-error - the stored idb row is wider than the basemaps state
         this.utils.basemaps.data = basemaps[0];
       } else {
         this.utils.basemaps.data.basemaps.push(
